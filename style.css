@@ -364,3 +364,6 @@ footer .socials.small { margin: 0 0 1rem; }
 footer .socials.small .icon { width: 38px; height: 38px; }
 .page-home .hero h1 { max-width: 14ch; }
 .hero .cta { margin-top: 1.6rem; }
+.card { position: relative; }
+.logo-badge { position: absolute; top: .7rem; left: .7rem; background: #fff; border-radius: 10px; padding: .35rem .55rem; box-shadow: 0 4px 14px -6px rgba(0,0,0,.35); line-height: 0; }
+.logo-badge img { height: 34px; width: auto; aspect-ratio: auto; object-fit: contain; background: none; }

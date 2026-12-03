@@ -32,9 +32,9 @@ PROJECTS = [
          link=('maqc.html', 'Poster'), featured=True,
          text='Early prediction of Alzheimer\'s disease on a secure, GDPR-compliant health data platform running on HPC.',
          stack='Python · MongoDB · MinIO · Slurm'),
-    dict(slug='eurocc', kind='ifab', area='HPC', title='EuroCC Data Lake Ready to Use', gif=None,
+    dict(slug='eurocc', kind='ifab', area='HPC', title='EuroCC Data Lake Ready to Use', gif='eurocc.gif',
          repo='https://github.com/Eurocc-Italy/Data-Lake-Ready-to-Use', featured=True,
-         text='Open-source data lake that EuroCC Italy offers free of charge to small and medium-sized enterprises, with CINECA.',
+         text='Open-source data lake that EuroCC Italy offers free of charge to small and medium-sized enterprises. Developed by the national HPC competence centre with CINECA and IFAB; I am one of its authors.',
          stack='REST API · S3 · MongoDB · HPC'),
     dict(slug='geostream', kind='personal', area='Territory', title='GeoStream', gif='geostream.gif',
          text='A predictive digital twin for rivers, levees and slopes.',
@@ -53,19 +53,17 @@ PROJECTS = [
          repo='https://github.com/bbaldini/sonorus',
          text='Live meeting transcription on your own PC, with speaker recognition and minutes by a local model.',
          stack='Python · Whisper · Ollama'),
-    dict(slug='safe', kind='ifab', area='Industry', title='SAFE', gif=None,
+    dict(slug='safe', kind='ifab', area='Industry', title='SAFE', gif='safe.gif',
+         link=('https://www.ifabfoundation.org/project/safe-secure-anomaly-detection-edge-ai-system-for-critical-environments/', 'Project page'),
          text='Edge-AI anomaly detection for an industrial plant in an explosive atmosphere, with models small enough for a microcontroller.',
          stack='CNN · LSTM · VAE · TinyML'),
-    dict(slug='adapt-ai', kind='ifab', area='Agritech', title='ADAPT-AI', gif=None,
-         text='Multimodal edge-AI platform with on-device self-supervised learning, tested on biogas digesters.',
-         stack='Edge AI · Self-supervised learning · IoT'),
-    dict(slug='si4', kind='ifab', area='Finance', title='SI4', gif=None,
+    dict(slug='adapt-ai', kind='ifab', area='Agritech', title='ADAPT-AI', gif='adapt.gif',
+         text='A low-power multimodal edge-AI sensor node that learns on the device. Test case: reading the level of liquid and foam inside anaerobic digesters for biomethane, where manual checks are costly and risky. With SECO, SUPSI-IDSIA and Legacoop Bologna.',
+         stack='Edge AI · ToF + camera · Self-supervised learning · TinyML'),
+    dict(slug='si4', kind='ifab', area='Finance', title='SI4', gif='si4.gif',
+         link=('https://plusvalue.org/si4/', 'Project page'),
          text='Data catalogue and pipelines for a SaaS index linking the social impact and financial returns of social-infrastructure investments.',
          stack='Python · Data pipelines'),
-    dict(slug='ding-claude', kind='personal', area='Tool', title='ding-claude', gif=None,
-         repo='https://github.com/bbaldini/ding-claude',
-         text='A Claude Code plugin that tells you when Claude has finished its task.',
-         stack='Claude Code · Plugin'),
 ]
 KIND_LABEL = {'ifab': 'IFAB', 'personal': 'Personal', 'research': 'Research'}
 
@@ -219,6 +217,7 @@ def page(name, title, body, depth=0, waves=False, extra_js=''):
 def card(p, up=''):
     img = (f'<img src="{up}assets/{p["gif"]}" alt="{html.escape(p["title"])} animation" loading="lazy">' if p.get('gif')
            else f'<div class="ph"><span>{html.escape(p["title"])}</span></div>')
+    logo = (f'<span class="logo-badge"><img src="{up}assets/{p["logo"]}" alt="{html.escape(p["title"])} logo"></span>' if p.get('logo') else '')
     links = []
     if p.get('repo'):
         links.append(f'<a class="pill" href="{p["repo"]}" target="_blank" rel="noopener">{ICON["github"]} Code</a>')
@@ -229,7 +228,7 @@ def card(p, up=''):
     if not links:
         links.append('<span class="pill muted">Private</span>')
     return f'''<article class="card" id="{p['slug']}" data-kind="{p['kind']}">
-  {img}
+  {img}{logo}
   <div class="card-body">
     <p class="tag">{KIND_LABEL[p['kind']]} · {p['area']}</p>
     <h3>{html.escape(p['title'])}</h3>
