@@ -1,0 +1,15 @@
+<script>
+const frame = document.getElementById('poster-frame');
+frame.addEventListener('click', (e) => {
+  const img = frame.querySelector('img');
+  if (frame.classList.toggle('zoomed')) {
+    const r = frame.getBoundingClientRect();
+    const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    requestAnimationFrame(() => {
+      frame.scrollLeft = fx * img.offsetWidth - frame.clientWidth / 2;
+      frame.scrollTop = fy * img.offsetHeight - frame.clientHeight / 2;
+    });
+  }
+});
+document.querySelectorAll('.viewer img').forEach((i) => i.addEventListener('contextmenu', (e) => e.preventDefault()));
+</script>
