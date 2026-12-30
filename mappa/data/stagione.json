@@ -1,0 +1,213 @@
+{
+ "_note": [
+  "Strato di Natale. Ogni voce appare dal giorno 'dal' al giorno 'al' compresi (AAAAMMGG, ora di Bologna) e si accende al tramonto.",
+  "Le date con 'stimato' non sono state trovate in una fonte: correggile se le sai.",
+  "Nelle vie con 'scritte' ogni riga è una fila di luci tesa tra le facciate, dalla piazza in poi; se sono meno delle file si ricomincia da capo. Puoi scrivere quello che vuoi, per esempio i versi che vedi per strada.",
+  "'chitarre' disegna due chitarre al neon. Per accendere di rosso anche la Garisenda aggiungila in torri.quali.",
+  "alt è l'altezza della fila in metri; 'tetti' la mette al filo dei tetti: nella realtà è più bassa, ma nelle vie strette i palazzi la coprirebbero.",
+  "'testo', 'quando' e 'link' fanno comparire un segnalino dorato con la scheda; 'punto' è la posizione in metri dalle Due Torri (est, sud). 'ore' sono le ore di apertura, 'dalle' l'ora d'inizio del primo giorno."
+ ],
+ "albero": {
+  "dal": 20261128,
+  "al": 20270207,
+  "nome": "Albero di Natale",
+  "fonte": "Bologna Welcome",
+  "testo": "Un abete rosso di 21 metri arrivato da Marzabotto, acceso il 28 novembre.",
+  "quando": "Fino al 7 febbraio",
+  "link": "https://www.bolognawelcome.com/it/eventi/cartellone-festival/festivamente-cartellone-di-iniziative-culturali"
+ },
+ "torri": {
+  "dal": 20261128,
+  "al": 20270106,
+  "quali": [
+   "asinelli"
+  ],
+  "fonte": "Comune di Bologna (inizio); fine stimata"
+ },
+ "vie": {
+  "dazeglio": {
+   "dal": 20261205,
+   "al": 20270106,
+   "tipo": "scritte",
+   "alt": "tetti",
+   "corpo": 3.6,
+   "nome": "Luminarie di via D'Azeglio",
+   "righe": [
+    "Giudizi",
+    "universali",
+    "♪",
+    "Samuele",
+    "Bersani",
+    "chitarre",
+    "Buone feste",
+    "Bologna",
+    "♪"
+   ],
+   "fonte": "Bologna Welcome (inizio e canzone); fine stimata",
+   "testo": "Le luminarie di quest'anno sono dedicate a Samuele Bersani e alla canzone “Giudizi universali”.",
+   "quando": "Dal 5 dicembre",
+   "link": "https://www.bolognawelcome.com/it/eventi/cartellone-festival/festivamente-cartellone-di-iniziative-culturali"
+  },
+  "indipendenza": {
+   "dal": 20261206,
+   "al": 20270106,
+   "tipo": "scritte",
+   "alt": "tetti",
+   "corpo": 3.8,
+   "nome": "Luminarie di via Indipendenza",
+   "righe": [
+    "Bologna",
+    "Francesco",
+    "Guccini",
+    "♪"
+   ],
+   "fonte": "Bologna Welcome (inizio e canzone); fine stimata",
+   "testo": "Luminarie dedicate a Francesco Guccini e alla canzone “Bologna”.",
+   "quando": "Dal 6 dicembre",
+   "link": "https://www.bolognawelcome.com/it/eventi/cartellone-festival/festivamente-cartellone-di-iniziative-culturali"
+  },
+  "rizzoli": {
+   "dal": 20261128,
+   "al": 20270106,
+   "tipo": "festoni",
+   "alt": 8.5,
+   "fonte": "Comune di Bologna (inizio); fine stimata"
+  },
+  "bassi": {
+   "dal": 20261128,
+   "al": 20270106,
+   "tipo": "festoni",
+   "alt": 8.5,
+   "fonte": "Comune di Bologna (inizio); fine stimata"
+  }
+ },
+ "pianeti": {
+  "dal": 20261221,
+  "dalle": 19,
+  "al": 20270106,
+  "nome": "Ed io che sono? Terra e Luna",
+  "diametro": 7,
+  "opere": [
+   {
+    "tipo": "terra",
+    "x": -297,
+    "y": 60.7,
+    "da_terra": 1.2
+   },
+   {
+    "tipo": "luna",
+    "x": -271,
+    "y": 66.9,
+    "da_terra": 1.2
+   }
+  ],
+  "punto": [
+   -284,
+   63.8
+  ],
+  "su": 12,
+  "testo": "Gaia e Museum of the Moon di Luke Jerram: due sfere luminose di 7 metri, la Terra e la Luna. Il titolo è la domanda che il pastore di Leopardi fa alla luna. Ingresso libero.",
+  "quando": "Mostra dal 21 al 26 dicembre; sulla mappa fino al 6 gennaio",
+  "link": "https://www.bolognawelcome.com/it/eventi/mostre-esposizioni/ed-io-che-sono-helios-gaia-museum-of-the-moon-by-luke-jerram",
+  "fonte": "Bologna Welcome; posizione e basamento stimati"
+ },
+ "helios": {
+  "dal": 20261221,
+  "dalle": 19,
+  "al": 20270106,
+  "ore": [
+   10,
+   22
+  ],
+  "nome": "Helios, il Sole in San Petronio",
+  "punto": [
+   -279.4,
+   110
+  ],
+  "su": 12,
+  "testo": "La terza sfera di Luke Jerram, il Sole, è dentro la basilica: dalla mappa se ne vede la luce. Ingresso libero.",
+  "quando": "22 dicembre - 6 gennaio, ore 10-22",
+  "link": "https://www.bolognawelcome.com/it/eventi/mostre-esposizioni/ed-io-che-sono-helios-gaia-museum-of-the-moon-by-luke-jerram",
+  "fonte": "Bologna Welcome"
+ },
+ "altri": {
+  "verdi": {
+   "dal": 20261208,
+   "al": 20270207,
+   "nome": "Amati riflessi, per Andrea Pazienza",
+   "punto": [
+    315.1,
+    -217.8
+   ],
+   "testo": "Proiezioni sulle facciate di Piazza Verdi: Pentothal fino al 27 dicembre, Zanardi fino al 17 gennaio, poi Pompeo.",
+   "quando": "Fino al 7 febbraio, ogni mezz'ora dalle 18 alle 2",
+   "link": "https://www.bolognawelcome.com/it/eventi/mostre-esposizioni/amati-riflessi-andrea-pazienza-bologna-videomapping"
+  },
+  "ghiaccio": {
+   "dal": 20261119,
+   "al": 20270106,
+   "nome": "Natale a Porta Galliera",
+   "punto": [
+    -150.8,
+    -1092.4
+   ],
+   "testo": "Mostra mercato e pista di pattinaggio sul ghiaccio in Piazza XX Settembre.",
+   "quando": "Fino al 6 gennaio",
+   "link": "https://www.bolognawelcome.com/it/eventi/cartellone-festival/festivamente-cartellone-di-iniziative-culturali"
+  },
+  "santalucia": {
+   "dal": 20261106,
+   "al": 20261227,
+   "nome": "Antica Fiera di Santa Lucia",
+   "punto": [
+    437.2,
+    271.7
+   ],
+   "testo": "Statuine del presepe, addobbi e dolci sotto il portico dei Servi, in Strada Maggiore.",
+   "quando": "Fino al 27 dicembre, ore 9-20 circa",
+   "link": "https://trovaeventi.com/natale-a-bologna-mercatini-luminarie-presepi-pista-pattinaggio-capodanno-gran-ballo-dell800/"
+  },
+  "altabella": {
+   "dal": 20261120,
+   "al": 20270106,
+   "nome": "Fiera di Natale di via Altabella",
+   "punto": [
+    -199,
+    -111
+   ],
+   "testo": "Dolci, addobbi e regali lungo via Altabella, accanto alla cattedrale.",
+   "quando": "Fino al 6 gennaio",
+   "link": "https://trovaeventi.com/natale-a-bologna-mercatini-luminarie-presepi-pista-pattinaggio-capodanno-gran-ballo-dell800/"
+  },
+  "presepe": {
+   "dal": 20261203,
+   "al": 20270110,
+   "nome": "Presepe di Palazzo d'Accursio",
+   "punto": [
+    -361.3,
+    27.6
+   ],
+   "testo": "Presepe artistico nel Cortile d'Onore del palazzo comunale.",
+   "quando": "Fino al 10 gennaio",
+   "link": "https://www.bolognawelcome.com/it/eventi/cartellone-festival/festivamente-cartellone-di-iniziative-culturali"
+  },
+  "vecchione": {
+   "dal": 20261230,
+   "al": 20261231,
+   "nome": "Il Vecchione di Altan",
+   "punto": [
+    -312,
+    66
+   ],
+   "su": 9,
+   "testo": "“Trabucco”, disegnato da Altan: un vecchio burbero alto più di sei metri, con scintille da naso e orecchie. Brucia a mezzanotte in Piazza Maggiore.",
+   "quando": "Rogo il 31 dicembre a mezzanotte",
+   "link": "https://www.bolognawelcome.com/it/eventi/cartellone-festival/festivamente-cartellone-di-iniziative-culturali",
+   "fonte": "Bologna Welcome e BolognaToday; giorno di montaggio e posizione stimati"
+  }
+ },
+ "agenda_escludi": [
+  "583016",
+  "581976"
+ ]
+}

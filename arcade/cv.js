@@ -21,7 +21,7 @@ window.CV = {
       text: { it: 'Triennale 103/110, magistrale 110/110 con una tesi sulle Spiking Neural Networks per il monitoraggio strutturale (fino al 15% più accurate di una CNN). Abilitazione da ingegnere, 58/60.',
               en: 'BSc 103/110, MSc 110/110 with a thesis on spiking neural networks for vibration-based structural health monitoring (up to 15% more accurate than a CNN). Licensed engineer, 58/60.' } },
     { id: 'cineca', lvl: 2, years: '02 – 05 / 2023', place: 'CINECA', addr: 'Via Magnanelli 6/3, Casalecchio di Reno',
-      lat: 44.48606, lon: 11.26097, outside: true,
+      lat: 44.48606, lon: 11.26097,
       title: { it: 'Tirocinio da Technical Project Manager', en: 'Technical Project Manager intern' },
       text: { it: 'Gruppo Trasferimento Tecnologico del dipartimento HPC: data lake e linguaggi per basi di dati per EuroCC 2.',
               en: 'Technology Transfer group, HPC department: data lakes and database languages for EuroCC 2.' } },

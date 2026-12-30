@@ -6,9 +6,9 @@
     lvl: { it: 'LIV', en: 'LVL' }, bonus: { it: 'BONUS', en: 'BONUS' }, player: { it: '1 GIOCATRICE', en: 'PLAYER 1' },
     all: { it: 'Tutti', en: 'All' }, priv: { it: 'privato', en: 'private' },
     tour: { it: '▶ Gioca il percorso', en: '▶ Play the path' }, stop: { it: '■ Ferma', en: '■ Stop' },
-    outside: { it: '→ appena fuori mappa, a Casalecchio di Reno', en: '→ just off the map, in Casalecchio di Reno' },
     fileurl: { it: 'La mappa non si carica da un file aperto con doppio clic: apri il sito da un server', en: 'The map cannot load from a file opened by double-click: open the site from a server' },
     tiny: { it: '▶ Apri TinyBologna, la mappa completa', en: '▶ Open TinyBologna, the full map' },
+    altri: { it: 'tutte le fonti', en: 'all sources' },
     mapcred: { it: 'Dati della mappa', en: 'Map data' },
     pdfnote: { it: 'Il PDF è in inglese.', en: '' },
   };
@@ -81,7 +81,7 @@
         <div class="stage"><div class="bubble"></div><iframe title="Bologna isometrica"></iframe>
         <button class="btn tour" type="button"></button>${location.protocol === 'file:' ? `<div class="bubble" style="top:auto;bottom:80px;border-color:var(--pink)"><span class="px" style="color:var(--pink)">${I.s('fileurl')}</span></div>` : ''}</div></div>
         <p style="margin:22px 0 14px"><a class="btn" href="https://tiny.bologna.it/" target="_blank" rel="noopener">${I.s('tiny')}</a></p>
-        <p style="color:var(--dim);font-size:17px;margin:10px 0 0">${I.s('mapcred')}: <a href="https://opendata.comune.bologna.it/" target="_blank" rel="noopener">Comune di Bologna</a> · <a href="https://www.tper.it/" target="_blank" rel="noopener">TPER</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>`;
+        <p style="color:var(--dim);font-size:17px;margin:10px 0 0">${I.s('mapcred')}: <a href="https://opendata.comune.bologna.it/" target="_blank" rel="noopener">Comune di Bologna</a> · <a href="https://www.tper.it/" target="_blank" rel="noopener">TPER</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Regione Emilia-Romagna · Copernicus · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://tiny.bologna.it/" target="_blank" rel="noopener">${I.s('altri')}</a></p>`;
       frame = el.querySelector('iframe');
       frame.src = 'mappa/index.html?embed';
       el.querySelector('.stops').onclick = e => { const b = e.target.closest('button'); if (b) { stopTour(); go(+b.dataset.i); } };
@@ -92,7 +92,7 @@
     function go(i, noFly) {
       const C = window.CV, s = C.stages[i]; cur = i;
       el.querySelectorAll('.stops button').forEach((b, j) => b.setAttribute('aria-current', j === i));
-      el.querySelector('.bubble').innerHTML = `<span class="px">${s.lvl === 'bonus' ? I.s('bonus') : I.s('lvl') + ' ' + s.lvl} · ${esc(s.place)}</span><p>${esc(I.t(s.title))}. ${esc(I.t(s.text))}</p>${s.outside ? `<span class="out">${I.s('outside')}</span>` : ''}`;
+      el.querySelector('.bubble').innerHTML = `<span class="px">${s.lvl === 'bonus' ? I.s('bonus') : I.s('lvl') + ' ' + s.lvl} · ${esc(s.place)}</span><p>${esc(I.t(s.title))}. ${esc(I.t(s.text))}</p>`;
       el.querySelector('.tour').textContent = timer ? I.s('stop') : I.s('tour');
       if (!noFly && frame && frame.contentWindow) frame.contentWindow.postMessage({ t: 'fly', lon: s.lon, lat: s.lat, swiss: !!s.train }, '*');
     }
