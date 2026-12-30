@@ -1,0 +1,53 @@
+// Dati del CV, in italiano e in inglese. Fonte: assets/Benedetta_Baldini_CV.pdf (dic 2026).
+window.CV = {
+  name: 'BENEDETTA BALDINI',
+  role: { it: 'Ingegnere elettronico · Dottoranda · HPC Specialist', en: 'Electronic Engineer · PhD candidate · HPC Specialist' },
+  pdf: 'assets/Benedetta_Baldini_CV.pdf',
+  profile: {
+    it: "Il mio percorso ha sempre seguito la stessa idea: imparare il più possibile costruendo un ponte tra ricerca e industria. Il trasferimento tecnologico verso aziende e organizzazioni è diventato la mia missione: come responsabile dell'area IoT & Robotics di IFAB porto i progetti dalla proposta al rilascio, trasformando tecnologie nuove in prototipi e servizi che le persone usano davvero.",
+    en: 'My path has always followed the same vision: learning as much as possible by building a bridge between research and industry. Technology transfer to companies and organisations has become my mission: as Head of the IoT & Robotics area at IFAB, I take projects from proposal to deployment, turning new technologies into proof-of-concepts and services that people actually use.'
+  },
+  stats: [ // "statistiche del personaggio"
+    { k: { it: 'HPC & DATA LAKE', en: 'HPC & DATA LAKES' }, v: 9 },
+    { k: { it: 'EDGE AI / TINYML', en: 'EDGE AI / TINYML' }, v: 8 },
+    { k: { it: 'MONITORAGGIO (SHM)', en: 'STRUCTURAL MONITORING' }, v: 9 },
+    { k: { it: 'GESTIONE PROGETTI', en: 'PROJECT MANAGEMENT' }, v: 8 },
+  ],
+  // Le tappe: ogni "livello" del CV. lon/lat per la Bologna isometrica.
+  stages: [
+    { id: 'unibo', lvl: 1, years: '2016 – 2023', place: 'Università di Bologna', addr: 'Viale del Risorgimento 2',
+      lat: 44.48791, lon: 11.32896,
+      title: { it: 'Laurea e laurea magistrale in Ingegneria Elettronica', en: 'BSc and MSc in Electronic Engineering' },
+      text: { it: 'Triennale 103/110, magistrale 110/110 con una tesi sulle Spiking Neural Networks per il monitoraggio strutturale (fino al 15% più accurate di una CNN). Abilitazione da ingegnere, 58/60.',
+              en: 'BSc 103/110, MSc 110/110 with a thesis on spiking neural networks for vibration-based structural health monitoring (up to 15% more accurate than a CNN). Licensed engineer, 58/60.' } },
+    { id: 'cineca', lvl: 2, years: '02 – 05 / 2023', place: 'CINECA', addr: 'Via Magnanelli 6/3, Casalecchio di Reno',
+      lat: 44.48606, lon: 11.26097, outside: true,
+      title: { it: 'Tirocinio da Technical Project Manager', en: 'Technical Project Manager intern' },
+      text: { it: 'Gruppo Trasferimento Tecnologico del dipartimento HPC: data lake e linguaggi per basi di dati per EuroCC 2.',
+              en: 'Technology Transfer group, HPC department: data lakes and database languages for EuroCC 2.' } },
+    { id: 'arces', lvl: 3, years: '2023 – 2027', place: 'ARCES · Università di Bologna', addr: 'Viale Carlo Pepoli 3/2',
+      lat: 44.49178, lon: 11.32961,
+      title: { it: 'Dottorato: localizzazione dei difetti con modelli a processi gaussiani', en: 'PhD: uncertainty-aware defect localisation with Gaussian processes' },
+      text: { it: 'Emissione acustica, onde guidate e mappe di confidenza probabilistiche; AG-CWT e Adaptive Picking Technique. Discussione prevista a marzo 2027.',
+              en: 'Acoustic emission, guided waves and probabilistic confidence maps; AG-CWT and the Adaptive Picking Technique. Defence expected March 2027.' } },
+    { id: 'ifab', lvl: 4, years: '2023 – ', place: 'IFAB · Tecnopolo DAMA', addr: 'Via Stalingrado 84',
+      lat: 44.52071, lon: 11.35998,
+      title: { it: 'HPC Specialist, responsabile area IoT & Robotics', en: 'HPC Specialist, Head of IoT & Robotics' },
+      text: { it: 'EuroCC, AIND, SAFE, ADAPT-AI, SI4, FILO: progetti italiani ed europei, dalla proposta al rilascio.',
+              en: 'EuroCC, AIND, SAFE, ADAPT-AI, SI4, FILO: Italian and European projects, from proposal to deployment.' } },
+    { id: 'eth', lvl: 'bonus', train: true, years: '01 – 07 / 2026', place: 'ETH Zürich · via Bologna Centrale', addr: 'Stazione Centrale → Zürich HB',
+      lat: 44.50665, lon: 11.34240,
+      title: { it: 'Livello bonus: visiting researcher all\'ETH di Zurigo', en: 'Bonus level: visiting researcher at ETH Zurich' },
+      text: { it: 'Sei mesi alla Chair of Structural Mechanics and Monitoring (Prof. E. Chatzi): onde guidate attive, capitoli 7–8 della tesi. Da qui partiva il treno per Zurigo.',
+              en: 'Six months at the Chair of Structural Mechanics and Monitoring (Prof. E. Chatzi): active guided waves, chapters 7–8 of the thesis. This is where the train to Zurich left from.' } },
+  ],
+  bonus: { years: '01 – 07 / 2026', place: 'ETH Zürich', title: { it: 'Livello bonus: visiting researcher a Zurigo', en: 'Bonus level: visiting researcher in Zurich' },
+           text: { it: 'Chair of Structural Mechanics and Monitoring (Prof. E. Chatzi): onde guidate attive, capitoli 7–8 della tesi.',
+                   en: 'Chair of Structural Mechanics and Monitoring (Prof. E. Chatzi): active guided waves, chapters 7–8 of the thesis.' } },
+  links: [
+    { k: 'GitHub', icon: 'github', href: 'https://github.com/bbaldini' },
+    { k: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com/in/benedetta-baldini' },
+    { k: 'ORCID', icon: 'orcid', href: 'https://orcid.org/0009-0000-9374-3062' },
+    { k: 'Email', icon: 'email', href: 'mailto:benedetta.baldini98@gmail.com' },
+  ],
+};

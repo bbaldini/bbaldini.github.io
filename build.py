@@ -266,7 +266,7 @@ def main():
   <div class="section-head"><h2>Selected work</h2><a href="projects.html">All projects →</a></div>
   <div class="grid">{featured}</div>
 </section>'''
-    write('index.html', page('home', 'Benedetta Baldini · Bridging research and industry', home, waves=True))
+    # index.html non si genera più: è la home arcade, scritta a mano (dati in arcade/)
 
     # about
     write('about.html', page('about', 'About · Benedetta Baldini', (SRC / 'about.html').read_text(encoding='utf-8')))

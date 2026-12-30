@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benedetta Baldini</title>
+<link rel="icon" href="assets/logo-bb.svg" type="image/svg+xml">
+<link rel="stylesheet" href="arcade/arcade.css">
+<style>
+  body{background:var(--ink)}
+  .bar-top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--ink);border-bottom:4px solid var(--wall)}
+  .bar-top a{font-family:var(--px);font-size:10px;text-decoration:none;color:var(--gold)}
+  article{max-width:760px;margin:0 auto;padding:40px 18px 80px}
+  h1{font-family:var(--px);font-size:clamp(18px,3.2vw,28px);line-height:1.5;color:var(--gold);text-shadow:3px 3px 0 var(--brick);margin:0 0 18px}
+  .stand{font-size:26px;color:var(--txt);margin:0 0 16px}
+  .by{font-family:var(--px);font-size:9px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:12px 0;border-top:2px dashed var(--wall2);border-bottom:2px dashed var(--wall2)}
+  .by a{color:var(--mint)}
+  .strip{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+  .strip span{font-family:var(--px);font-size:8px;color:var(--ink);background:var(--mint);padding:5px 7px}
+  table.facts{border-collapse:collapse;width:100%;margin:22px 0;font-size:20px}
+  .facts th{font-family:var(--px);font-size:9px;color:var(--pink);text-align:left;width:34%;padding:9px 10px;border:2px solid var(--wall2);font-weight:normal}
+  .facts td{padding:9px 10px;border:2px solid var(--wall2)}
+  figure{margin:26px 0}figure img{width:100%;border:4px solid var(--wall)}
+  figcaption{color:var(--dim);font-size:18px;margin-top:6px}
+  .body{font-size:22px;line-height:1.4}
+  .body h1,.body h2,.body h3{font-family:var(--px);font-size:13px;line-height:1.6;color:var(--pink);text-shadow:none;margin:34px 0 12px}
+  .body strong{color:var(--gold);font-weight:normal}
+  .body blockquote{border-left:4px solid var(--gold);margin:0;padding-left:14px;color:var(--dim)}
+  .kick{font-family:var(--px);font-size:10px;color:var(--mint);margin:0 0 12px}
+  .body ul{padding-left:1.2em}.body li{margin:.3em 0}
+  ol.tl{list-style:none;padding:0;border-left:4px solid var(--wall);margin:0 0 0 4px}ol.tl li{padding:6px 0 6px 16px;position:relative}ol.tl li::before{content:'';position:absolute;left:-8px;top:14px;width:12px;height:12px;background:var(--gold)}ol.tl b{font-family:var(--px);font-size:9px;color:var(--pink);font-weight:normal;margin-right:8px}
+  .credits{margin-top:50px;padding-top:12px;border-top:2px dashed var(--wall2);color:var(--dim);font-size:17px}
+</style>
+</head>
+<body class="crt">
+<div class="bar-top"><a id="back" href="#">◀ <span id="backl">MENU</span></a><span id="lang"></span></div>
+<article id="a"></article>
+<script src="arcade/content.js"></script><script src="arcade/howto.js"></script><script src="arcade/cv.js"></script><script src="arcade/common.js"></script>
+<script>
+const {I,esc}=SITE, q=new URLSearchParams(location.search), back='index.html#projects';
+document.getElementById('back').href=back;
+document.getElementById('lang').append(I.toggle());
+const L={type:{it:'Tipo',en:'Type'},area:{it:'Ambito',en:'Field'},stack:{it:'Strumenti',en:'Stack'},where:{it:'Dove',en:'Where'},
+  code:{it:'Codice',en:'Code'},priv:{it:'Repository privato',en:'Private repository'},
+  how:{it:'Come è stato fatto',en:'How it was made'},timeline:{it:'Cronologia',en:'Timeline'},lessons:{it:'Cosa direi a chi inizia adesso',en:'What I would tell someone starting now'},
+  back:{it:'MENU',en:'MENU'},
+  credits:{it:'Animazione e testo: Benedetta Baldini.',en:'Animation and text: Benedetta Baldini.'}};
+I.on(()=>{
+  const a=document.getElementById('a');document.getElementById('backl').textContent=I.t(L.back);
+  if(q.get('p')){const p=PROJECTS.find(x=>x.slug===q.get('p')),H=(window.HOWTO||{})[q.get('p')];if(!p){a.textContent='404';return}
+    document.title=I.t(L.how)+': '+p.title+' · Benedetta Baldini';
+    const md=t=>t.split('\n\n').map(b=>b.startsWith('- ')?'<ul>'+b.split('\n').map(l=>'<li>'+inl(l.replace(/^- /,''))+'</li>').join('')+'</ul>':'<p>'+inl(b)+'</p>').join('');
+    const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+    a.innerHTML=`<p class="kick">${I.t(L.how)}</p><h1>${esc(p.title)}</h1><p class="stand">${esc(I.t(H?H.stand:p.text))}</p>
+      <div class="by"><span>BENEDETTA BALDINI</span>${H?`<span>${esc(I.t(H.date))}</span>`:''}<span>${esc(I.t({it:p.kind[0],en:p.kind[1]}))} · ${esc(I.t(p.area))}</span>${p.link?`<a href="${p.link.href}" target="_blank" rel="noopener">${esc(I.t(p.link))} →</a>`:`<span>${I.t(L.priv)}</span>`}</div>
+      <div class="strip">${p.stack.split(' · ').map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      ${p.gif?`<figure><img src="assets/${p.gif}" alt="" style="image-rendering:auto"><figcaption>${esc(p.title)}</figcaption></figure>`:''}
+      ${H?`<table class="facts">${H.facts.map(([k,v])=>`<tr><th>${esc(I.t(k))}</th><td>${esc(I.t(v))}</td></tr>`).join('')}</table>
+      <div class="body">${H.sections.map(x=>`<h2>${esc(I.t(x.h))}</h2>${md(I.t(x.t))}`).join('')}
+      ${H.timeline.length?`<h2>${I.t(L.timeline)}</h2><ol class="tl">${H.timeline.map(([d,t])=>`<li><b>${d}</b> ${esc(I.t(t))}</li>`).join('')}</ol>`:''}
+      ${H.lessons?`<h2>${I.t(L.lessons)}</h2>${md(I.t(H.lessons))}`:''}
+      </div>
+      <div class="credits">${esc(I.t(H.credits))}</div>`:''}`;
+  } else a.textContent='404';
+});
+</script>
+</body>
+</html>
