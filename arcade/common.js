@@ -8,6 +8,7 @@
     tour: { it: '▶ Gioca il percorso', en: '▶ Play the path' }, stop: { it: '■ Ferma', en: '■ Stop' },
     outside: { it: '→ appena fuori mappa, a Casalecchio di Reno', en: '→ just off the map, in Casalecchio di Reno' },
     fileurl: { it: 'La mappa non si carica da un file aperto con doppio clic: apri il sito da un server', en: 'The map cannot load from a file opened by double-click: open the site from a server' },
+    tiny: { it: '▶ Apri TinyBologna, la mappa completa', en: '▶ Open TinyBologna, the full map' },
     mapcred: { it: 'Dati della mappa', en: 'Map data' },
     pdfnote: { it: 'Il PDF è in inglese.', en: '' },
   };
@@ -79,6 +80,7 @@
           <span class="yr">${s.lvl === 'bonus' ? I.s('bonus') : I.s('lvl') + ' ' + s.lvl} · ${s.years}</span><span class="pl">${esc(s.place)}</span><span class="ad">${esc(s.addr)}</span></button>`).join('')}</div>
         <div class="stage"><div class="bubble"></div><iframe title="Bologna isometrica"></iframe>
         <button class="btn tour" type="button"></button>${location.protocol === 'file:' ? `<div class="bubble" style="top:auto;bottom:80px;border-color:var(--pink)"><span class="px" style="color:var(--pink)">${I.s('fileurl')}</span></div>` : ''}</div></div>
+        <p style="margin:22px 0 14px"><a class="btn" href="https://tiny.bologna.it/" target="_blank" rel="noopener">${I.s('tiny')}</a></p>
         <p style="color:var(--dim);font-size:17px;margin:10px 0 0">${I.s('mapcred')}: <a href="https://opendata.comune.bologna.it/" target="_blank" rel="noopener">Comune di Bologna</a> · <a href="https://www.tper.it/" target="_blank" rel="noopener">TPER</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>`;
       frame = el.querySelector('iframe');
       frame.src = 'mappa/index.html?embed';
